@@ -1,46 +1,91 @@
+index.html
+html
+Copy
+Edit
 <!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Tisane • Boba Tea, Juice Bars & Smoothies</title>
-  <meta name="description" content="Tisane serves handcrafted boba tea, juices, and smoothies made with organic teas, real fruit purées, and classic toppings." />
+  <meta name="description" content="Tisane serves handcrafted boba tea, juices, and smoothies made with organic teas, real fruit purées, and classic toppings. Visit our San Jose locations." />
   <meta name="theme-color" content="#0ea5e9" />
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+  <!-- Open Graph -->
+  <meta property="og:title" content="Tisane — Boba Tea, Juice Bars & Smoothies" />
+  <meta property="og:description" content="Handcrafted boba tea, juices, and smoothies in San Jose. Organic teas, real fruit, classic toppings." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://www.example.com/" />
+  <meta property="og:image" content="https://www.example.com/og-image.jpg" />
+
+  <!-- Tailwind CSS via CDN -->
   <script src="https://cdn.tailwindcss.com"></script>
   <script>
     tailwind.config = {
       theme: {
         extend: {
-          fontFamily: { sans: ['Outfit', 'ui-sans-serif','system-ui'] },
           colors: {
-            brand: {500: '#06b6d4', 600:'#0891b2', 700:'#0e7490'}
+            brand: { 50:'#ecfeff',100:'#cffafe',200:'#a5f3fc',300:'#67e8f9',400:'#22d3ee',500:'#06b6d4',600:'#0891b2',700:'#0e7490',800:'#155e75',900:'#164e63' }
           }
         }
       }
     }
   </script>
-  <style>
-    html { scroll-behavior: smooth; }
-    .glass { background: rgba(18,18,18,.65); backdrop-filter: blur(10px); }
-  </style>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const toggler = document.getElementById('mobile-menu-toggle');
+      const menu = document.getElementById('mobile-menu');
+      toggler?.addEventListener('click', () => menu.classList.toggle('hidden'));
+    });
+  </script>
+
+  <style> html { scroll-behavior: smooth; } </style>
+
+  <!-- LocalBusiness schema -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "CafeOrCoffeeShop",
+    "name": "Tisane",
+    "image": "https://www.example.com/og-image.jpg",
+    "servesCuisine": "Tea, Boba, Smoothies",
+    "priceRange": "$$",
+    "address": {"@type":"PostalAddress","addressLocality":"San Jose","addressRegion":"CA","addressCountry":"US"},
+    "sameAs": [
+      "https://www.instagram.com/your-handle",
+      "https://www.facebook.com/your-page",
+      "https://twitter.com/your-handle"
+    ]
+  }
+  </script>
 </head>
-<body class="bg-neutral-950 text-neutral-100 antialiased selection:bg-brand-600/30">
+<body class="bg-neutral-950 text-neutral-100 antialiased">
   <!-- Header -->
-  <header class="sticky top-0 z-50 border-b border-white/10 bg-neutral-950/70 backdrop-blur">
+  <header class="sticky top-0 z-50 backdrop-blur supports-[backdrop-filter]:bg-neutral-950/75">
     <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
       <div class="flex h-16 items-center justify-between">
         <a href="#home" class="flex items-center gap-2 font-semibold tracking-wide">
-          <svg class="h-7 w-7" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="12" cy="12" r="10" class="text-brand-600"/><text x="12" y="16" text-anchor="middle" font-size="10" fill="white" font-family="sans-serif">ti</text></svg>
+          <svg class="h-7 w-7" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="12" cy="12" r="10" class="text-brand-500"/><text x="12" y="16" text-anchor="middle" font-size="10" fill="white" font-family="sans-serif">ti</text></svg>
           <span class="text-lg">tisane</span>
         </a>
         <nav class="hidden md:flex items-center gap-6 text-sm">
-          <a href="#menu" class="hover:text-brand-500">Menu</a>
-          <a href="#gallery" class="hover:text-brand-500">Gallery</a>
-          <a href="#contact" class="hover:text-brand-500">Contact</a>
-          <a href="https://www.doordash.com/store/tisane-san-jose-462916/66090346/?cursor=eyJzZWFyY2hfaXRlbV9jYXJvdXNlbF9jdXJzb3IiOnsicXVlcnkiOiJUaXNhbmUiLCJpdGVtX2lkcyI6W10sInNlYXJjaF90ZXJtIjoidGlzYW5lIiwidmVydGljYWxfaWQiOi05OTksInZlcnRpY2FsX25hbWUiOiJhbGwiLCJxdWVyeV9pbnRlbnQiOiJTVE9SRV9SWCJ9LCJzdG9yZV9wcmltYXJ5X3ZlcnRpY2FsX2lkcyI6WzEsNCwxMDAzMzMsMTEwMDA5LDE3NSwxNzYsMTc3LDE3OSwxOTMsMTk1XX0=&pickup=false" target="_blank" rel="noopener" class="ml-2 inline-flex items-center rounded-full bg-red-600 px-4 py-2 font-semibold text-white hover:bg-red-500 shadow">
+          <a href="menu.html" class="hover:text-brand-400">Menu</a>
+          <a href="#about" class="hover:text-brand-400">Our Story</a>
+          <a href="#locations" class="hover:text-brand-400">Locations & Hours</a>
+          <a href="#gallery" class="hover:text-brand-400">Gallery</a>
+          <a href="#contact" class="hover:text-brand-400">Contact</a>
+
+          <!-- Order With Us (ToastTab) -->
+          <a href="https://order.toasttab.com/online/tisane-tbar-san-jose-2-2980-e-capitol-expy-suite-50"
+             target="_blank" rel="noopener"
+             class="ml-2 inline-flex items-center rounded-full bg-brand-500 px-4 py-2 font-semibold text-white hover:bg-brand-400">
+            Order With Us
+          </a>
+          <!-- DoorDash -->
+          <a href="https://www.doordash.com/store/tisane"
+             target="_blank" rel="noopener"
+             class="ml-2 inline-flex items-center rounded-full bg-red-500 px-4 py-2 font-semibold text-white hover:bg-red-400">
             Order on DoorDash
           </a>
         </nav>
@@ -49,10 +94,15 @@
       <!-- Mobile nav -->
       <div id="mobile-menu" class="md:hidden hidden pb-4">
         <div class="grid gap-2 text-sm">
-          <a href="#menu" class="rounded-md px-3 py-2 hover:bg-neutral-800">Menu</a>
+          <!-- simple, at the top -->
+          <a href="https://order.toasttab.com/online/tisane-tbar-san-jose-2-2980-e-capitol-expy-suite-50" target="_blank" rel="noopener" class="rounded-md px-3 py-2 bg-neutral-800">Order With Us</a>
+          <a href="https://www.doordash.com/store/tisane" target="_blank" rel="noopener" class="rounded-md px-3 py-2 bg-neutral-800">Order on DoorDash</a>
+
+          <a href="menu.html" class="rounded-md px-3 py-2 hover:bg-neutral-800">Menu</a>
+          <a href="#about" class="rounded-md px-3 py-2 hover:bg-neutral-800">Our Story</a>
+          <a href="#locations" class="rounded-md px-3 py-2 hover:bg-neutral-800">Locations & Hours</a>
           <a href="#gallery" class="rounded-md px-3 py-2 hover:bg-neutral-800">Gallery</a>
           <a href="#contact" class="rounded-md px-3 py-2 hover:bg-neutral-800">Contact</a>
-          <a href="https://www.doordash.com/store/tisane-san-jose-462916/66090346/?cursor=eyJzZWFyY2hfaXRlbV9jYXJvdXNlbF9jdXJzb3IiOnsicXVlcnkiOiJUaXNhbmUiLCJpdGVtX2lkcyI6W10sInNlYXJjaF90ZXJtIjoidGlzYW5lIiwidmVydGljYWxfaWQiOi05OTksInZlcnRpY2FsX25hbWUiOiJhbGwiLCJxdWVyeV9pbnRlbnQiOiJTVE9SRV9SWCJ9LCJzdG9yZV9wcmltYXJ5X3ZlcnRpY2FsX2lkcyI6WzEsNCwxMDAzMzMsMTEwMDA5LDE3NSwxNzYsMTc3LDE3OSwxOTMsMTk1XX0=&pickup=false" target="_blank" rel="noopener" class="rounded-md px-3 py-2 bg-red-600 text-white hover:bg-red-500">Order on DoorDash</a>
         </div>
       </div>
     </div>
@@ -61,83 +111,141 @@
   <!-- Hero -->
   <section id="home" class="relative overflow-hidden">
     <div class="absolute inset-0">
-      <img src="/mnt/data/download.jpg" alt="Tisane drinks" class="h-full w-full object-cover" />
-      <div class="absolute inset-0 bg-gradient-to-b from-neutral-950/40 via-neutral-950/70 to-neutral-950"></div>
+      <img src="https://images.unsplash.com/photo-1593219535888-9fa82c6e8d37?q=80&w=1600&auto=format&fit=crop" alt="Close-up of colorful boba drinks" class="h-full w-full object-cover" />
+      <div class="absolute inset-0 bg-neutral-950/60"></div>
     </div>
     <div class="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-24 sm:py-32">
-      <div class="max-w-2xl glass rounded-3xl p-8 ring-1 ring-white/10">
+      <div class="max-w-2xl">
         <h1 class="text-4xl sm:text-6xl font-extrabold leading-tight">
-          Handcrafted <span class="text-brand-500">Boba</span>, Juices & Smoothies
+          Handcrafted <span class="text-brand-400">Boba</span>, Juices & Smoothies
         </h1>
-        <p class="mt-4 text-base sm:text-lg text-neutral-300">Organic teas, real fruit purées, and classic toppings — brewed fresh daily in San Jose.</p>
+        <p class="mt-4 text-base sm:text-lg text-neutral-300">Organic teas, real fruit purées, and classic toppings. Brewed fresh daily in San Jose.</p>
         <div class="mt-8 flex flex-wrap gap-3">
-          <a href="#menu" class="rounded-full bg-white/10 px-5 py-3 text-sm font-medium hover:bg-white/20 ring-1 ring-white/20">Explore Menu</a>
-          <a href="https://www.doordash.com/store/tisane-san-jose-462916/66090346/?cursor=eyJzZWFyY2hfaXRlbV9jYXJvdXNlbF9jdXJzb3IiOnsicXVlcnkiOiJUaXNhbmUiLCJpdGVtX2lkcyI6W10sInNlYXJjaF90ZXJtIjoidGlzYW5lIiwidmVydGljYWxfaWQiOi05OTksInZlcnRpY2FsX25hbWUiOiJhbGwiLCJxdWVyeV9pbnRlbnQiOiJTVE9SRV9SWCJ9LCJzdG9yZV9wcmltYXJ5X3ZlcnRpY2FsX2lkcyI6WzEsNCwxMDAzMzMsMTEwMDA5LDE3NSwxNzYsMTc3LDE3OSwxOTMsMTk1XX0=&pickup=false" target="_blank" rel="noopener" class="rounded-full bg-red-600 px-5 py-3 text-sm font-medium text-white hover:bg-red-500">Order on DoorDash</a>
+          <a href="menu.html" class="rounded-full bg-white/10 px-5 py-3 text-sm font-medium hover:bg-white/20 ring-1 ring-white/20">Explore Menu</a>
+          <a href="#locations" class="rounded-full bg-brand-600 px-5 py-3 text-sm font-medium text-white hover:bg-brand-500">Find a Location</a>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- Menu Highlights -->
-  <section id="menu" class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-16">
+  <!-- Fan Favorites -->
+  <section class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-16">
     <div class="flex items-end justify-between">
       <h2 class="text-2xl sm:text-3xl font-semibold">Fan Favorites</h2>
-      <a href="https://www.doordash.com/store/tisane-san-jose-462916/66090346/?cursor=eyJzZWFyY2hfaXRlbV9jYXJvdXNlbF9jdXJzb3IiOnsicXVlcnkiOiJUaXNhbmUiLCJpdGVtX2lkcyI6W10sInNlYXJjaF90ZXJtIjoidGlzYW5lIiwidmVydGljYWxfaWQiOi05OTksInZlcnRpY2FsX25hbWUiOiJhbGwiLCJxdWVyeV9pbnRlbnQiOiJTVE9SRV9SWCJ9LCJzdG9yZV9wcmltYXJ5X3ZlcnRpY2FsX2lkcyI6WzEsNCwxMDAzMzMsMTEwMDA5LDE3NSwxNzYsMTc3LDE3OSwxOTMsMTk1XX0=&pickup=false" target="_blank" rel="noopener" class="text-sm text-red-400 hover:underline">View full menu on DoorDash →</a>
+      <a href="menu.html" class="text-sm text-brand-400 hover:underline">View full menu →</a>
     </div>
-    <div class="mt-6 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-      <!-- Card 1 -->
+    <div class="mt-6 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
       <article class="rounded-2xl bg-neutral-900 p-4 ring-1 ring-white/5">
-        <img src="/mnt/data/download.jpg" alt="Signature fruit tea" class="h-44 w-full rounded-xl object-cover" />
+        <img src="https://images.unsplash.com/photo-1556679343-c7306c1976bc?q=80&w=800&auto=format&fit=crop" alt="Strawberry jasmine milk tea with boba" class="h-44 w-full rounded-xl object-cover" />
         <div class="mt-3">
           <h3 class="font-semibold">Blush</h3>
           <p class="text-sm text-neutral-400">Strawberry + jasmine milk tea with boba.</p>
-          <div class="mt-3 flex items-center justify-between">
-            <span class="font-medium">$6.50</span>
-            <a href="https://www.doordash.com/store/tisane-san-jose-462916/66090346/?cursor=eyJzZWFyY2hfaXRlbV9jYXJvdXNlbF9jdXJzb3IiOnsicXVlcnkiOiJUaXNhbmUiLCJpdGVtX2lkcyI6W10sInNlYXJjaF90ZXJtIjoidGlzYW5lIiwidmVydGljYWxfaWQiOi05OTksInZlcnRpY2FsX25hbWUiOiJhbGwiLCJxdWVyeV9pbnRlbnQiOiJTVE9SRV9SWCJ9LCJzdG9yZV9wcmltYXJ5X3ZlcnRpY2FsX2lkcyI6WzEsNCwxMDAzMzMsMTEwMDA5LDE3NSwxNzYsMTc3LDE3OSwxOTMsMTk1XX0=&pickup=false" target="_blank" class="text-red-400 text-sm hover:underline">Order →</a>
-          </div>
+          <p class="mt-2 font-medium">$6.50</p>
         </div>
       </article>
-      <!-- Card 2 -->
       <article class="rounded-2xl bg-neutral-900 p-4 ring-1 ring-white/5">
-        <img src="/mnt/data/download.jpg" alt="Mango green tea" class="h-44 w-full rounded-xl object-cover" />
+        <img src="https://images.unsplash.com/photo-1542435503-956c469947f6?q=80&w=800&auto=format&fit=crop" alt="Mango green tea with fruit bits" class="h-44 w-full rounded-xl object-cover" />
         <div class="mt-3">
           <h3 class="font-semibold">Mango Rouge</h3>
           <p class="text-sm text-neutral-400">Mango + lychee green tea, crystal boba.</p>
-          <div class="mt-3 flex items-center justify-between">
-            <span class="font-medium">$6.50</span>
-            <a href="https://www.doordash.com/store/tisane-san-jose-462916/66090346/?cursor=eyJzZWFyY2hfaXRlbV9jYXJvdXNlbF9jdXJzb3IiOnsicXVlcnkiOiJUaXNhbmUiLCJpdGVtX2lkcyI6W10sInNlYXJjaF90ZXJtIjoidGlzYW5lIiwidmVydGljYWxfaWQiOi05OTksInZlcnRpY2FsX25hbWUiOiJhbGwiLCJxdWVyeV9pbnRlbnQiOiJTVE9SRV9SWCJ9LCJzdG9yZV9wcmltYXJ5X3ZlcnRpY2FsX2lkcyI6WzEsNCwxMDAzMzMsMTEwMDA5LDE3NSwxNzYsMTc3LDE3OSwxOTMsMTk1XX0=&pickup=false" target="_blank" class="text-red-400 text-sm hover:underline">Order →</a>
-          </div>
+          <p class="mt-2 font-medium">$6.50</p>
         </div>
       </article>
-      <!-- Card 3 -->
       <article class="rounded-2xl bg-neutral-900 p-4 ring-1 ring-white/5">
-        <img src="/mnt/data/download.jpg" alt="Matcha jasmine milk tea" class="h-44 w-full rounded-xl object-cover" />
+        <img src="https://images.unsplash.com/photo-1536782376847-5c9c4901ae4b?q=80&w=800&auto=format&fit=crop" alt="Thai tea with cream and boba" class="h-44 w-full rounded-xl object-cover" />
+        <div class="mt-3">
+          <h3 class="font-semibold">Ride or Thai</h3>
+          <p class="text-sm text-neutral-400">Classic Thai tea with brown sugar boba.</p>
+          <p class="mt-2 font-medium">$6.50</p>
+        </div>
+      </article>
+      <article class="rounded-2xl bg-neutral-900 p-4 ring-1 ring-white/5">
+        <img src="https://images.unsplash.com/photo-1593443320739-77f74939d0da?q=80&w=800&auto=format&fit=crop" alt="Matcha jasmine milk tea" class="h-44 w-full rounded-xl object-cover" />
         <div class="mt-3">
           <h3 class="font-semibold">Jade</h3>
           <p class="text-sm text-neutral-400">Matcha jasmine milk tea, aloe vera.</p>
-          <div class="mt-3 flex items-center justify-between">
-            <span class="font-medium">$6.50</span>
-            <a href="https://www.doordash.com/store/tisane-san-jose-462916/66090346/?cursor=eyJzZWFyY2hfaXRlbV9jYXJvdXNlbF9jdXJzb3IiOnsicXVlcnkiOiJUaXNhbmUiLCJpdGVtX2lkcyI6W10sInNlYXJjaF90ZXJtIjoidGlzYW5lIiwidmVydGljYWxfaWQiOi05OTksInZlcnRpY2FsX25hbWUiOiJhbGwiLCJxdWVyeV9pbnRlbnQiOiJTVE9SRV9SWCJ9LCJzdG9yZV9wcmltYXJ5X3ZlcnRpY2FsX2lkcyI6WzEsNCwxMDAzMzMsMTEwMDA5LDE3NSwxNzYsMTc3LDE3OSwxOTMsMTk1XX0=&pickup=false" target="_blank" class="text-red-400 text-sm hover:underline">Order →</a>
-          </div>
+          <p class="mt-2 font-medium">$6.50</p>
         </div>
       </article>
     </div>
-    <div class="mt-8">
-      <a href="https://www.doordash.com/store/tisane-san-jose-462916/66090346/?cursor=eyJzZWFyY2hfaXRlbV9jYXJvdXNlbF9jdXJzb3IiOnsicXVlcnkiOiJUaXNhbmUiLCJpdGVtX2lkcyI6W10sInNlYXJjaF90ZXJtIjoidGlzYW5lIiwidmVydGljYWxfaWQiOi05OTksInZlcnRpY2FsX25hbWUiOiJhbGwiLCJxdWVyeV9pbnRlbnQiOiJTVE9SRV9SWCJ9LCJzdG9yZV9wcmltYXJ5X3ZlcnRpY2FsX2lkcyI6WzEsNCwxMDAzMzMsMTEwMDA5LDE3NSwxNzYsMTc3LDE3OSwxOTMsMTk1XX0=&pickup=false" target="_blank" rel="noopener" class="inline-flex items-center rounded-full bg-red-600 px-6 py-3 font-medium text-white hover:bg-red-500">Order on DoorDash</a>
+  </section>
+
+  <!-- About -->
+  <section id="about" class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-16">
+    <div class="grid items-center gap-10 md:grid-cols-2">
+      <div>
+        <h2 class="text-2xl sm:text-3xl font-semibold">Our Story</h2>
+        <p class="mt-4 text-neutral-300">Born in San Jose, Tisane is a local favorite for boba lovers craving refreshing herbal concoctions. We use organic teas, natural sweeteners, and premium toppings, brewed fresh daily. Whether you're into classic milk teas or fruit-forward blends, we craft every drink to order—exact sweetness, ice, and toppings your way.</p>
+        <div class="mt-6 flex gap-3">
+          <a href="#gallery" class="rounded-full border border-white/20 px-5 py-3 text-sm font-medium hover:bg-white/10">See the vibe</a>
+          <a href="menu.html" class="rounded-full bg-brand-600 px-5 py-3 text-sm font-medium text-white hover:bg-brand-500">Try a signature</a>
+        </div>
+      </div>
+      <div class="relative">
+        <img src="https://images.unsplash.com/photo-1527161153331-368124c1ec92?q=80&w=1200&auto=format&fit=crop" alt="Barista sealing a boba cup" class="rounded-2xl ring-1 ring-white/10" />
+      </div>
+    </div>
+  </section>
+
+  <!-- Locations & Hours -->
+  <section id="locations" class="bg-neutral-900/40 py-16">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <h2 class="text-2xl sm:text-3xl font-semibold">Locations & Hours</h2>
+      <div class="mt-8 grid gap-8 lg:grid-cols-2">
+        <div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+            <div class="rounded-2xl bg-neutral-950 p-5 ring-1 ring-white/5">
+              <h3 class="font-semibold">Downtown San Jose</h3>
+              <p class="mt-1 text-sm text-neutral-400">123 Market St, San Jose, CA</p>
+              <dl class="mt-3 text-sm">
+                <div class="flex justify-between border-b border-white/5 py-1"><dt>Mon–Thu</dt><dd>10:30a – 9:00p</dd></div>
+                <div class="flex justify-between border-b border-white/5 py-1"><dt>Fri–Sat</dt><dd>10:30a – 10:00p</dd></div>
+                <div class="flex justify-between py-1"><dt>Sun</dt><dd>11:00a – 8:00p</dd></div>
+              </dl>
+            </div>
+            <div class="rounded-2xl bg-neutral-950 p-5 ring-1 ring-white/5">
+              <h3 class="font-semibold">East San Jose</h3>
+              <p class="mt-1 text-sm text-neutral-400">456 Story Rd, San Jose, CA</p>
+              <dl class="mt-3 text-sm">
+                <div class="flex justify-between border-b border-white/5 py-1"><dt>Mon–Thu</dt><dd>10:30a – 9:00p</dd></div>
+                <div class="flex justify-between border-b border-white/5 py-1"><dt>Fri–Sat</dt><dd>10:30a – 10:00p</dd></div>
+                <div class="flex justify-between py-1"><dt>Sun</dt><dd>11:00a – 8:00p</dd></div>
+              </dl>
+            </div>
+          </div>
+          <div class="mt-4 text-sm text-neutral-400">Check Google Maps below for live updates, holiday hours, and directions.</div>
+        </div>
+        <div class="overflow-hidden rounded-2xl ring-1 ring-white/10">
+          <iframe title="Tisane locations map" src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3172.002708216382!2d-121.889!3d37.335!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x808fccb3f7b0b5cd%3A0x0000000000000000!2sSan%20Jose%2C%20CA!5e0!3m2!1sen!2sus!4v1710000000000" width="100%" height="420" style="border:0;" allowfullscreen loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+        </div>
+      </div>
+
+      <div class="mt-10 flex flex-wrap items-center gap-4">
+        <span class="text-sm text-neutral-400">Follow us</span>
+        <a aria-label="Instagram" href="https://www.instagram.com/your-handle" target="_blank" rel="noopener" class="inline-flex h-9 w-9 items-center justify-center rounded-full bg-white/10 hover:bg-white/20">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" class="h-5 w-5"><path d="M7 2C4.243 2 2 4.243 2 7v10c0 2.757 2.243 5 5 5h10c2.757 0 5-2.243 5-5V7c0-2.757-2.243-5-5-5H7zm10 2a3 3 0 013 3v10a3 3 0 01-3 3H7a3 3 0 01-3-3V7a3 3 0 013-3h10zm-5 3a5 5 0 100 10 5 5 0 000-10zm0 2.5a2.5 2.5 0 110 5 2.5 2.5 0 010-5zM17.5 6a1 1 0 100 2 1 1 0 000-2z"/></svg>
+        </a>
+        <a aria-label="Facebook" href="https://www.facebook.com/your-page" target="_blank" rel="noopener" class="inline-flex h-9 w-9 items-center justify-center rounded-full bg-white/10 hover:bg-white/20">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" class="h-5 w-5"><path d="M22 12a10 10 0 10-11.5 9.95v-7.04H7.9V12h2.6V9.8c0-2.57 1.53-4 3.87-4 1.12 0 2.29.2 2.29.2v2.53h-1.29c-1.27 0-1.66.79-1.66 1.6V12h2.83l-.45 2.91h-2.38v7.04A10 10 0 0022 12z"/></svg>
+        </a>
+        <a aria-label="Twitter" href="https://twitter.com/your-handle" target="_blank" rel="noopener" class="inline-flex h-9 w-9 items-center justify-center rounded-full bg-white/10 hover:bg-white/20">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" class="h-5 w-5"><path d="M22 5.92a8.18 8.18 0 01-2.36.65 4.12 4.12 0 001.8-2.27 8.23 8.23 0 01-2.6.99 4.1 4.1 0 00-7 3.74A11.64 11.64 0 013 4.89a4.1 4.1 0 001.27 5.47 4.06 4.06 0 01-1.86-.51v.05a4.1 4.1 0 003.29 4.02 4.1 4.1 0 01-1.85.07 4.1 4.1 0 003.83 2.85A8.23 8.23 0 012 19.54 11.62 11.62 0 008.29 21c7.55 0 11.68-6.26 11.68-11.68 0-.18 0-.36-.01-.54A8.35 8.35 0 0022 5.92z"/></svg>
+        </a>
+      </div>
     </div>
   </section>
 
   <!-- Gallery -->
   <section id="gallery" class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-16">
     <h2 class="text-2xl sm:text-3xl font-semibold">From the Community</h2>
-    <p class="mt-2 text-neutral-400">A peek at the vibes. Tag <span class="text-white">@tisane</span> to be featured.</p>
+    <p class="mt-2 text-neutral-400">Tag <span class="text-white">@your-handle</span> to be featured.</p>
     <div class="mt-6 grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3">
-      <img class="aspect-square w-full rounded-xl object-cover" src="/mnt/data/download.jpg" alt="Tisane drinks"/>
-      <img class="aspect-square w-full rounded-xl object-cover" src="/mnt/data/download.jpg" alt="Tisane drinks"/>
-      <img class="aspect-square w-full rounded-xl object-cover" src="/mnt/data/download.jpg" alt="Tisane drinks"/>
-      <img class="aspect-square w-full rounded-xl object-cover" src="/mnt/data/download.jpg" alt="Tisane drinks"/>
-      <img class="aspect-square w-full rounded-xl object-cover" src="/mnt/data/download.jpg" alt="Tisane drinks"/>
-      <img class="aspect-square w-full rounded-xl object-cover" src="/mnt/data/download.jpg" alt="Tisane drinks"/>
+      <img class="aspect-square w-full rounded-xl object-cover" src="https://images.unsplash.com/photo-1599487488170-d11ec9c172f0?q=80&w=600&auto=format&fit=crop" alt="Colorful lineup of boba drinks"/>
+      <img class="aspect-square w-full rounded-xl object-cover" src="https://images.unsplash.com/photo-1622126807003-87942c7f6136?q=80&w=600&auto=format&fit=crop" alt="Barista pouring tea"/>
+      <img class="aspect-square w-full rounded-xl object-cover" src="https://images.unsplash.com/photo-1580910051074-3eb6948865d9?q=80&w=600&auto=format&fit=crop" alt="Close-up pearls"/>
+      <img class="aspect-square w-full rounded-xl object-cover" src="https://images.unsplash.com/photo-1562059390-a761a084768e?q=80&w=600&auto=format&fit=crop" alt="Fruit toppings"/>
+      <img class="aspect-square w-full rounded-xl object-cover" src="https://images.unsplash.com/photo-1512621776951-a57141f2eefd?q=80&w=600&auto=format&fit=crop" alt="Herbal tea leaves"/>
+      <img class="aspect-square w-full rounded-xl object-cover" src="https://images.unsplash.com/photo-1517705008128-361805f42e86?q=80&w=600&auto=format&fit=crop" alt="Shop counter"/>
     </div>
   </section>
 
@@ -146,6 +254,7 @@
     <div class="mx-auto max-w-3xl px-4 sm:px-6 lg:px-8">
       <h2 class="text-2xl sm:text-3xl font-semibold text-center">Contact & Catering</h2>
       <p class="mt-2 text-center text-neutral-400">Questions, large orders, or corporate events—tell us what you need and we’ll get back to you fast.</p>
+
       <form class="mt-8 grid grid-cols-1 gap-4">
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
           <input required aria-label="Name" class="w-full rounded-xl border border-white/10 bg-neutral-950 px-4 py-3 focus:outline-none focus:ring-2 focus:ring-brand-600" placeholder="Name"/>
@@ -164,27 +273,248 @@
     <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-10">
       <div class="flex flex-col gap-6 sm:flex-row sm:items-center sm:justify-between">
         <a href="#home" class="flex items-center gap-2 font-semibold tracking-wide">
-          <svg class="h-6 w-6" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="12" cy="12" r="10" class="text-brand-600"/><text x="12" y="16" text-anchor="middle" font-size="10" fill="white" font-family="sans-serif">ti</text></svg>
+          <svg class="h-6 w-6" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="12" cy="12" r="10" class="text-brand-500"/><text x="12" y="16" text-anchor="middle" font-size="10" fill="white" font-family="sans-serif">ti</text></svg>
           <span class="text-base">tisane</span>
         </a>
         <nav class="flex gap-5 text-sm text-neutral-400">
-          <a href="#menu" class="hover:text-brand-500">Menu</a>
-          <a href="#gallery" class="hover:text-brand-500">Gallery</a>
-          <a href="#contact" class="hover:text-brand-500">Contact</a>
-          <a href="https://www.doordash.com/store/tisane-san-jose-462916/66090346/?cursor=eyJzZWFyY2hfaXRlbV9jYXJvdXNlbF9jdXJzb3IiOnsicXVlcnkiOiJUaXNhbmUiLCJpdGVtX2lkcyI6W10sInNlYXJjaF90ZXJtIjoidGlzYW5lIiwidmVydGljYWxfaWQiOi05OTksInZlcnRpY2FsX25hbWUiOiJhbGwiLCJxdWVyeV9pbnRlbnQiOiJTVE9SRV9SWCJ9LCJzdG9yZV9wcmltYXJ5X3ZlcnRpY2FsX2lkcyI6WzEsNCwxMDAzMzMsMTEwMDA5LDE3NSwxNzYsMTc3LDE3OSwxOTMsMTk1XX0=&pickup=false" target="_blank" rel="noopener" class="hover:text-red-400">DoorDash</a>
+          <a href="menu.html" class="hover:text-brand-400">Menu</a>
+          <a href="#about" class="hover:text-brand-400">Our Story</a>
+          <a href="#locations" class="hover:text-brand-400">Locations</a>
+          <a href="#contact" class="hover:text-brand-400">Contact</a>
+        </nav>
+      </div>
+      <p class="mt-6 text-xs text-neutral-500">© <span id="y"></span> Tisane. All rights reserved. Built with ♥ for speed, accessibility, and great tea.</p>
+    </div>
+  </footer>
+
+  <script>document.getElementById('y').textContent = new Date().getFullYear();</script>
+</body>
+</html>
+
+menu.html
+html
+CopyEdit
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Tisane • Menu</title>
+  <meta name="description" content="Explore Tisane's menu of handcrafted boba teas, fruit teas, smoothies, and coffee blends. Customize sweetness and toppings." />
+  <meta name="theme-color" content="#0ea5e9" />
+
+  <meta property="og:title" content="Tisane — Menu" />
+  <meta property="og:description" content="Handcrafted boba, fruit teas, smoothies, and coffee drinks. Fresh, customizable, and delicious." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://www.example.com/menu.html" />
+  <meta property="og:image" content="https://www.example.com/og-image.jpg" />
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: { extend: { colors: {
+        brand: { 50:'#ecfeff',100:'#cffafe',200:'#a5f3fc',300:'#67e8f9',400:'#22d3ee',500:'#06b6d4',600:'#0891b2',700:'#0e7490',800:'#155e75',900:'#164e63' }
+      } } }
+    }
+  </script>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const toggler = document.getElementById('mobile-menu-toggle');
+      const menu = document.getElementById('mobile-menu');
+      toggler?.addEventListener('click', () => menu.classList.toggle('hidden'));
+
+      // Filters
+      const filterBtns = document.querySelectorAll('[data-filter]');
+      const items = document.querySelectorAll('[data-category]');
+      filterBtns.forEach(btn => btn.addEventListener('click', () => {
+        const f = btn.getAttribute('data-filter');
+        filterBtns.forEach(b => b.classList.remove('bg-brand-600','text-white'));
+        btn.classList.add('bg-brand-600','text-white');
+        items.forEach(card => card.classList.toggle('hidden', f !== 'all' && card.getAttribute('data-category') !== f));
+      }));
+    });
+  </script>
+
+  <style> html { scroll-behavior: smooth; } </style>
+
+  <!-- Structured data (Menu) -->
+  <script type="application/ld+json">
+  {"@context":"https://schema.org","@type":"Menu","hasMenuSection":[
+    {"@type":"MenuSection","name":"Fruity"},
+    {"@type":"MenuSection","name":"Milk Tea"},
+    {"@type":"MenuSection","name":"Herbal"},
+    {"@type":"MenuSection","name":"Coffee"}
+  ]}
+  </script>
+</head>
+<body class="bg-neutral-950 text-neutral-100 antialiased">
+  <!-- Header (links back to homepage anchors) -->
+  <header class="sticky top-0 z-50 backdrop-blur supports-[backdrop-filter]:bg-neutral-950/75">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div class="flex h-16 items-center justify-between">
+        <a href="index.html#home" class="flex items-center gap-2 font-semibold tracking-wide">
+          <svg class="h-7 w-7" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="12" cy="12" r="10" class="text-brand-500"/><text x="12" y="16" text-anchor="middle" font-size="10" fill="white" font-family="sans-serif">ti</text></svg>
+          <span class="text-lg">tisane</span>
+        </a>
+        <nav class="hidden md:flex items-center gap-6 text-sm">
+          <a href="menu.html" class="text-brand-400">Menu</a>
+          <a href="index.html#about" class="hover:text-brand-400">Our Story</a>
+          <a href="index.html#locations" class="hover:text-brand-400">Locations & Hours</a>
+          <a href="index.html#gallery" class="hover:text-brand-400">Gallery</a>
+          <a href="index.html#contact" class="hover:text-brand-400">Contact</a>
+
+          <!-- Order With Us (ToastTab) -->
+          <a href="https://order.toasttab.com/online/tisane-tbar-san-jose-2-2980-e-capitol-expy-suite-50"
+             target="_blank" rel="noopener"
+             class="ml-2 inline-flex items-center rounded-full bg-brand-500 px-4 py-2 font-semibold text-white hover:bg-brand-400">
+            Order With Us
+          </a>
+          <!-- DoorDash -->
+          <a href="https://www.doordash.com/store/tisane"
+             target="_blank" rel="noopener"
+             class="ml-2 inline-flex items-center rounded-full bg-red-500 px-4 py-2 font-semibold text-white hover:bg-red-400">
+            Order on DoorDash
+          </a>
+        </nav>
+        <button id="mobile-menu-toggle" class="md:hidden inline-flex items-center rounded-md px-3 py-2 text-neutral-200 ring-1 ring-neutral-700">Menu</button>
+      </div>
+      <div id="mobile-menu" class="md:hidden hidden pb-4">
+        <div class="grid gap-2 text-sm">
+          <!-- simple, at the top -->
+          <a href="https://order.toasttab.com/online/tisane-tbar-san-jose-2-2980-e-capitol-expy-suite-50" target="_blank" rel="noopener" class="rounded-md px-3 py-2 bg-neutral-800">Order With Us</a>
+          <a href="https://www.doordash.com/store/tisane" target="_blank" rel="noopener" class="rounded-md px-3 py-2 bg-neutral-800">Order on DoorDash</a>
+
+          <a href="menu.html" class="rounded-md px-3 py-2 hover:bg-neutral-800">Menu</a>
+          <a href="index.html#about" class="rounded-md px-3 py-2 hover:bg-neutral-800">Our Story</a>
+          <a href="index.html#locations" class="rounded-md px-3 py-2 hover:bg-neutral-800">Locations & Hours</a>
+          <a href="index.html#gallery" class="rounded-md px-3 py-2 hover:bg-neutral-800">Gallery</a>
+          <a href="index.html#contact" class="rounded-md px-3 py-2 hover:bg-neutral-800">Contact</a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+
+  <!-- Page header -->
+  <section class="bg-neutral-900/40 border-b border-white/5">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-10">
+      <h1 class="text-3xl sm:text-4xl font-semibold">Menu</h1>
+      <p class="mt-2 text-neutral-400 max-w-2xl">Uniquely crafted with organic teas, fresh fruit purées, and classic jellies. Customize sweetness and ice levels at checkout.</p>
+    </div>
+  </section>
+
+  <!-- Menu with filters -->
+  <section id="menu" class="py-12">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-wrap gap-2 text-sm">
+        <button class="rounded-full border border-neutral-700 px-4 py-2" data-filter="all">All</button>
+        <button class="rounded-full border border-neutral-700 px-4 py-2" data-filter="fruity">Fruity</button>
+        <button class="rounded-full border border-neutral-700 px-4 py-2" data-filter="milk">Milk Tea</button>
+        <button class="rounded-full border border-neutral-700 px-4 py-2" data-filter="herbal">Herbal</button>
+        <button class="rounded-full border border-neutral-700 px-4 py-2" data-filter="coffee">Coffee</button>
+      </div>
+
+      <div class="mt-8 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+        <article data-category="fruity" class="rounded-2xl bg-neutral-950 p-4 ring-1 ring-white/5">
+          <img src="https://images.unsplash.com/photo-1623065425909-6d64b3ef9c6d?q=80&w=800&auto=format&fit=crop" alt="Peach jasmine tea with boba" class="h-44 w-full rounded-xl object-cover" />
+          <div class="mt-3">
+            <h3 class="font-semibold">Peach Please</h3>
+            <p class="text-sm text-neutral-400">Peach + jasmine tea, crystal boba.</p>
+            <div class="mt-3 flex items-center justify-between">
+              <span class="font-medium">$6.50</span>
+              <a href="index.html#contact" class="text-brand-400 text-sm hover:underline">Order →</a>
+            </div>
+          </div>
+        </article>
+
+        <article data-category="milk" class="rounded-2xl bg-neutral-950 p-4 ring-1 ring-white/5">
+          <img src="https://images.unsplash.com/photo-1589710751923-8573fbf2e8e2?q=80&w=800&auto=format&fit=crop" alt="Brown sugar milk tea with pearls" class="h-44 w-full rounded-xl object-cover" />
+          <div class="mt-3">
+            <h3 class="font-semibold">Golden</h3>
+            <p class="text-sm text-neutral-400">Brown sugar milk tea, black pearls.</p>
+            <div class="mt-3 flex items-center justify-between">
+              <span class="font-medium">$6.50</span>
+              <a href="index.html#contact" class="text-brand-400 text-sm hover:underline">Order →</a>
+            </div>
+          </div>
+        </article>
+
+        <article data-category="coffee" class="rounded-2xl bg-neutral-950 p-4 ring-1 ring-white/5">
+          <img src="https://images.unsplash.com/photo-1551024749-350285ad9f03?q=80&w=800&auto=format&fit=crop" alt="Coffee milk tea drink" class="h-44 w-full rounded-xl object-cover" />
+          <div class="mt-3">
+            <h3 class="font-semibold">Roast Is History</h3>
+            <p class="text-sm text-neutral-400">Premium coffee + milk tea, coffee jelly.</p>
+            <div class="mt-3 flex items-center justify-between">
+              <span class="font-medium">$6.50</span>
+              <a href="index.html#contact" class="text-brand-400 text-sm hover:underline">Order →</a>
+            </div>
+          </div>
+        </article>
+
+        <article data-category="herbal" class="rounded-2xl bg-neutral-950 p-4 ring-1 ring-white/5">
+          <img src="https://images.unsplash.com/photo-1517705008128-361805f42e86?q=80&w=800&auto=format&fit=crop" alt="Herbal tea with citrus" class="h-44 w-full rounded-xl object-cover" />
+          <div class="mt-3">
+            <h3 class="font-semibold">Duke of Earl</h3>
+            <p class="text-sm text-neutral-400">Earl grey cream, boba or crystal agar.</p>
+            <div class="mt-3 flex items-center justify-between">
+              <span class="font-medium">$6.50</span>
+              <a href="index.html#contact" class="text-brand-400 text-sm hover:underline">Order →</a>
+            </div>
+          </div>
+        </article>
+
+        <article data-category="milk" class="rounded-2xl bg-neutral-950 p-4 ring-1 ring-white/5">
+          <img src="https://images.unsplash.com/photo-1593443320738-3d3f8a5c54e2?q=80&w=800&auto=format&fit=crop" alt="Taro milk tea" class="h-44 w-full rounded-xl object-cover" />
+          <div class="mt-3">
+            <h3 class="font-semibold">Totaro</h3>
+            <p class="text-sm text-neutral-400">Taro milk tea, tapioca pearls.</p>
+            <div class="mt-3 flex items-center justify-between">
+              <span class="font-medium">$6.50</span>
+              <a href="index.html#contact" class="text-brand-400 text-sm hover:underline">Order →</a>
+            </div>
+          </div>
+        </article>
+
+        <article data-category="fruity" class="rounded-2xl bg-neutral-950 p-4 ring-1 ring-white/5">
+          <img src="https://images.unsplash.com/photo-1541976076758-347942db1970?q=80&w=800&auto=format&fit=crop" alt="Orange citrus tea" class="h-44 w-full rounded-xl object-cover" />
+          <div class="mt-3">
+            <h3 class="font-semibold">Lil Orange</h3>
+            <p class="text-sm text-neutral-400">Citrus green tea, orange slices.</p>
+            <div class="mt-3 flex items-center justify-between">
+              <span class="font-medium">$6.50</span>
+              <a href="index.html#contact" class="text-brand-400 text-sm hover:underline">Order →</a>
+            </div>
+          </div>
+        </article>
+      </div>
+
+      <div class="mt-10 text-center">
+        <a href="index.html#contact" class="inline-flex items-center rounded-full bg-brand-600 px-6 py-3 font-medium text-white hover:bg-brand-500">Start Order / Catering</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="border-t border-white/5">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-10">
+      <div class="flex flex-col gap-6 sm:flex-row sm:items-center sm:justify-between">
+        <a href="index.html#home" class="flex items-center gap-2 font-semibold tracking-wide">
+          <svg class="h-6 w-6" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="12" cy="12" r="10" class="text-brand-500"/><text x="12" y="16" text-anchor="middle" font-size="10" fill="white" font-family="sans-serif">ti</text></svg>
+          <span class="text-base">tisane</span>
+        </a>
+        <nav class="flex gap-5 text-sm text-neutral-400">
+          <a href="menu.html" class="text-brand-400">Menu</a>
+          <a href="index.html#about" class="hover:text-brand-400">Our Story</a>
+          <a href="index.html#locations" class="hover:text-brand-400">Locations</a>
+          <a href="index.html#contact" class="hover:text-brand-400">Contact</a>
         </nav>
       </div>
       <p class="mt-6 text-xs text-neutral-500">© <span id="y"></span> Tisane. All rights reserved.</p>
     </div>
   </footer>
 
-  <script>
-    document.getElementById('y').textContent = new Date().getFullYear();
-    document.addEventListener('DOMContentLoaded', () => {
-      const toggler = document.getElementById('mobile-menu-toggle');
-      const menu = document.getElementById('mobile-menu');
-      toggler?.addEventListener('click', () => menu.classList.toggle('hidden'));
-    });
-  </script>
+  <script>document.getElementById('y').textContent = new Date().getFullYear();</script>
 </body>
 </html>
+
